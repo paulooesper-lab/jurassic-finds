@@ -19,7 +19,7 @@ class VelaLonge { // só a vela amarela passando lá no mar: alguém está de ol
 }
 class BarcoF { // barquinho que atravessa sozinho quando alguém sobe. Sem ninguém, volta para buscar
   constructor(x, y, o) { Object.assign(this, { x: o.x0 * T, y: y + 4, x0: o.x0 * T, x1: o.x1 * T, pw: 46, pa: 28, dx: 0, dy: 0, plataforma: true, largo: true, sempre: true, t: 0, so: 0 }); }
-  passo() { const em = J.jog.plat === this; this.t++; this.so = em ? 0 : this.so + 1; const v = em && this.x < this.x1 ? 1.35 : this.so > 110 && this.x > this.x0 ? -1.6 : 0; const x = this.x; this.x = lim(this.x + v, this.x0, this.x1); this.dx = this.x - x; if (this.dx && this.t % 9 === 0) J.fx(12, this.x - Math.sign(this.dx) * 50, this.y - 2, { esc: .8 }); if (this.dx && this.t % 26 === 0 && em) Som.fx("motor", .2); }
+  passo() { const j = J.jog, em = j.plat === this; this.t++; this.so = em ? 0 : this.so + 1; if (j.est === "dor" && this.so < 50) { const x = lim(j.x, this.x - this.pw + 14, this.x + this.pw - 14); if (x !== j.x) { j.x = x; j.vx = 0; } } /* pancada não joga ninguém para fora do barco */ const v = em && this.x < this.x1 ? 1.35 : this.so > 110 && this.x > this.x0 ? -1.6 : 0; const x = this.x; this.x = lim(this.x + v, this.x0, this.x1); this.dx = this.x - x; if (this.dx && this.t % 9 === 0) J.fx(12, this.x - Math.sign(this.dx) * 50, this.y - 2, { esc: .8 }); if (this.dx && this.t % 26 === 0 && em) Som.fx("motor", .2); }
   desenhar(c) { spr("obj_pedra", 3, this.x - c.x, this.y - c.y + 17 + Math.round(Math.sin(J.t * .05)), false); }
 }
 
@@ -114,7 +114,7 @@ Object.assign(CONSTRUIR, {
     // 2. os arcos de pedra
     e("posto", 61, D); pedra(66, D); tronco(68, D - 6, 4); arco(76, D); it([[66, D - 3, 0], [70, D - 6, 11], [73, D - 8, 17], [79, D - 8, 16]]); e("pterab", 76, D - 8, { sobe: 34 }); e("fera", 78, D, { n: "bauru", raio: 2.4, visao: 8 }); jd(6, 63, D); jd(6, 82, D); pedra(94); e("raptor", 98, F, { cor: "raptorp", fraco: 1, dir: -1, casa: 9 }); it([[94, F - 3, 7], [101, F, 1]]); pr(7, 91); o(6, 99);
     // 3. o barquinho
-    e("posto", 103, F); e("aviso", 104, F, { raio: 34, txt: P("SUBA NO BARQUINHO! ELE ATRAVESSA SOZINHO.", "HOP ON THE LITTLE BOAT! IT CROSSES BY ITSELF.") }); e("barcof", 110, F + 1, { x0: 110, x1: 144 }); e("bauruv", 124, F + 1, { x0: 112, x1: 128 }); e("bauruv", 138, F + 1, { x0: 128, x1: 144 }); e("pterinhov", 120, F - 9); e("pterinhov", 133, F - 9); it([[118, F - 4, 17], [127, F - 5, 11], [136, F - 4, 17]]); o(2, 104.4, F + 2.4); o(2, 150, F + 2.4);
+    e("posto", 103, F); e("aviso", 104, F, { raio: 34, txt: P("SUBA NO BARQUINHO! ELE ATRAVESSA SOZINHO.", "HOP ON THE LITTLE BOAT! IT CROSSES BY ITSELF.") }); e("barcof", 110, F + 1, { x0: 110, x1: 144 }); e("bauruv", 130, F + 1, { x0: 116, x1: 141 }); e("pterinhov", 120, F - 9); e("pterinhov", 133, F - 9); it([[118, F - 4, 17], [127, F - 5, 11], [136, F - 4, 17]]); o(2, 104.4, F + 2.4); o(2, 150, F + 2.4);
     // 4. a vela amarela atrás da gente
     e("posto", 153, F); pr(7, 157); o(7, 161); it([[156, F, 9], [159, F, 0]]); e("oxac", 172, F + 1, { x0: 172, x1: 256 }); for (const x of [182, 194, 226, 238, 247]) { tora(x, F + 1); solido(m, x - 1, F, 2, 1); } pedra(200, F + 1); pier(205, F, 3); e("quebra", 210.4, F, { w: 3 }); pier(213, F, 5); pedra(232, F + 1); it([[188, F, 17], [200, F - 2, 11], [210.4, F - 1, 17], [222, F, 17], [232, F - 2, 0], [243, F, 11], [252, F, 17]]);
     // 5. as pedras altas
