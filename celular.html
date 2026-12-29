@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jurassic Finds (celular)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jurassic Finds">
+<meta property="og:description" content="Jogo de plataforma em estilo 16-bit: uma anomalia transforma São Paulo em selva pré-histórica, e uma turma de amigos vai atrás de achados até o Rio. Joga no navegador, no PC e no celular.">
+<meta property="og:image" content="https://paulooesper-lab.github.io/jurassic-finds/img/tela/capa.png">
+<meta property="og:url" content="https://paulooesper-lab.github.io/jurassic-finds/celular.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jurassic Finds">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="css/estilo.css?v=9">
+</head>
+<body class="cel" data-botao="1" data-tela="carrega">
+<main id="tela"><canvas id="jogo" width="400" height="224" aria-label="Jurassic Finds"></canvas></main>
+<div id="controle">
+  <div id="dir" data-zona="d" data-v="">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path class="braco" d="M34 4h32v30h30v32H66v30H34V66H4V34h30z"/><path class="seta sc" d="M50 11l9 13H41z"/><path class="seta sb" d="M50 89l9-13H41z"/><path class="seta se" d="M11 50l13-9v18z"/><path class="seta sd" d="M89 50l-13-9v18z"/><circle cx="50" cy="50" r="8" fill="#171921"/></svg>
+  </div>
+  <div id="letras" data-zona="b"><div class="bt" id="bA">A</div><div class="bt" id="bB">B</div><div class="bt" id="bC">C</div></div>
+  <button id="bAB" type="button" data-zona="ab" hidden>GOLPE</button>
+  <button id="start" type="button" data-zona="s">START</button>
+  <button id="cheia" type="button">TELA CHEIA</button>
+</div>
+<script>window.CELULAR = true;</script>
+<script>addEventListener("error", e => { if (e.target && e.target.tagName === "SCRIPT") { let n = 0; try { n = +sessionStorage.jf_rec || 0; if (n < 5) { sessionStorage.jf_rec = n + 1; setTimeout(() => location.reload(), 400 + n * 600); } } catch (q) {} } }, true); addEventListener("load", () => { try { if (typeof Trilha !== "undefined" && typeof Jogo !== "undefined") sessionStorage.removeItem("jf_rec"); } catch (q) {} });</script>
+<script>window.VERSAO = 9;</script>
+<script src="js/arte_dados.js?v=9"></script>
+<script src="js/dados.js?v=9"></script>
+<script src="js/mapa.js?v=9"></script>
+<script src="js/sons_dados.js?v=9"></script>
+<script src="js/falas_dados.js?v=9"></script>
+<script src="js/instrumentos.js?v=9"></script><script src="js/musicas.js?v=9"></script><script src="js/audio.js?v=9"></script>
+<script src="js/motor.js?v=9"></script>
+<script src="js/jogador.js?v=9"></script>
+<script src="js/bichos.js?v=9"></script>
+<script src="js/chefes.js?v=9"></script>
+<script src="js/novos.js?v=9"></script><script src="js/mar.js?v=9"></script><script src="js/laboratorio.js?v=9"></script><script src="js/feras.js?v=9"></script><script src="js/fases.js?v=9"></script><script src="js/aventura.js?v=9"></script>
+<script src="js/fases2.js?v=9"></script>
+<script src="js/fases3.js?v=9"></script><script src="js/fauna.js?v=9"></script>
+<script src="js/jogo.js?v=9"></script>
+<script src="js/finds.js?v=9"></script>
+<script src="js/turma.js?v=9"></script>
+<script src="js/galeria.js?v=9"></script>
+<script src="js/elenco.js?v=9"></script><script src="js/convencao.js?v=9"></script><script src="js/praia.js?v=9"></script><script src="js/jardim.js?v=9"></script>
+<script src="js/baia.js?v=9"></script>
+<script src="js/galpao.js?v=9"></script>
+<script src="js/museu.js?v=9"></script>
+<script src="js/pedra.js?v=9"></script>
+<script src="js/aero.js?v=9"></script>
+<script src="js/feira.js?v=9"></script>
+<script src="js/longas.js?v=9"></script>
+<script src="js/camadas.js?v=9"></script>
+<script src="js/telas.js?v=9"></script>
+<script src="js/nacional.js?v=9"></script><script src="js/fichas.js?v=9"></script><script src="js/acervo.js?v=9"></script>
+<script src="js/toque.js?v=9"></script>
+<script>Jogo.iniciar(); Toque.iniciar();</script>
+</body>
+</html>
