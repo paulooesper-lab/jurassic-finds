@@ -153,7 +153,7 @@ const Acv = {
     const px = s.x0 + 44 - J.cam.x; if (this.anuncio > 0 && !J.avisoT && !(s.id !== "hall" && px > -30 && px < V.W - 90)) { const u = this.anuncio, L = Letra.larg(n, 1) + 24, h = Math.round(24 * lim(Math.min(170 - u, u) / 10, 0, 1)); if (h > 3) { caixa(V.W / 2 - L / 2, 58 - h / 2, L, h, "#10182c"); if (h > 20) txt(n, V.W / 2, 54, "ouro", 1, "c"); } }
     if (J.avisoT > 0 && !(J.avisoT < 20 && J.avisoT & 2)) Letra.quebra(T_(J.avisoS), Math.floor(V.W / 7)).forEach((l, i) => txt(l, V.W / 2, 44 + i * 11, "ouro", 0, "c"));
     if (!this.abriu && !this.sair && J.t > 50 && J.t < 620) { const L = Letra.quebra(T_(window.CELULAR ? P("TOQUE NO BICHO OU NA PLAQUINHA PARA LER A FICHA. AQUI NINGUÉM BRIGA!", "TAP A CREATURE OR ITS SIGN TO READ THE CARD. NOBODY FIGHTS IN HERE!") : P("CLIQUE NO BICHO, OU CHEGUE PERTO DA PLAQUINHA E APERTE PARA CIMA. AQUI NINGUÉM BRIGA!", "CLICK A CREATURE, OR STAND BY ITS SIGN AND PRESS UP. NOBODY FIGHTS IN HERE!")), Math.floor((V.W - 40) / 6)), h = L.length * 10 + 8, y = window.CELULAR ? 34 : 34; caixa(10, y, V.W - 20, h, "#080c20"); L.forEach((l, i) => txt(l, V.W / 2, y + 5 + i * 10, "branco", 0, "c")); }
-    if (window.CELULAR && J.botaoE !== "LER") { J.botaoE = "LER"; const b = document.getElementById("bAB"); if (b) b.textContent = T_(P("LER", "READ")); }
+    if (window.CELULAR) Esp.botao(T_(P("LER", "READ")), 1, true);
   },
   caixaS() { const x = Math.round(V.W / 2), y = 118; return [[x - 86, y, 78, 26], [x + 8, y, 78, 26]]; },
   sobre() { // ficha aberta ou pergunta de saída, por cima de tudo

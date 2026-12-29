@@ -3,6 +3,9 @@
 // ------------------------------------------------------------------ golpe especial: a barra enche com achados e bichos dormindo
 const Esp = {
   lista: { piano: { nome: P("PIANO", "PIANO"), cria: null } }, // os golpes dos outros entram em turma.js
+  botao(nome, n, ler) { // o botão redondo do celular: enche em volta, acende quando o golpe está pronto e some onde não tem golpe
+    const b = document.getElementById("bAB"); if (!b) return; if (b.hidden === !!nome) b.hidden = !nome; if (!nome) return; if (J.botaoE !== nome) { J.botaoE = nome; b.textContent = nome; } const v = Math.floor(n * 100), e = v + (ler ? "l" : ""); if (b.estado === e) return; b.estado = e; b.style.setProperty("--n", v); b.classList.toggle("pronto", v >= 100 && !ler); b.classList.toggle("ler", !!ler);
+  },
   get golpe() { return this.lista[J.jog.p.esp] || this.lista.piano; },
   soma(n) {
     const era = J.espC || 0; J.espC = Math.min(100, era + n); if (era >= 100 || J.espC < 100) return; Som.fx("carga");
@@ -58,7 +61,7 @@ Esp.lista.piano.cria = Piano;
   J.comecar = function (id, ponto, segue) { if (this.espC == null || (this.fase === 0 && !ponto && !segue)) this.espC = 100; com.call(this, id, ponto, segue); this.conta = this.dormiram; };
   J.passo = function () { passo.call(this); if (this.dormiram > this.conta) Esp.soma(12 * (this.dormiram - this.conta)); this.conta = this.dormiram; if (this.espC < 100 && !this.fimT) Esp.soma(.035); };
   J.hud = function () {
-    hud.call(this); if (this.camp !== "humano" || this.mapa.fuga || this.mapa.nado) return; const c = V.c, x = (window.CELULAR ? 6 : 8) + 31, y = 34, nome = T_(Esp.golpe.nome), L = nome.length * 6 + 2, w = 72 - L, n = lim((this.espC || 0) / 100, 0, 1), ok = n >= 1; txt(nome, x, y, ok && this.t & 16 ? "ouro" : "azul"); c.fillStyle = "#000"; c.fillRect(x + L, y, w + 2, 6); c.fillStyle = ok ? (this.t & 8 ? "#ffffff" : "#ffce34") : "#7a74ce"; c.fillRect(x + L + 1, y + 1, Math.ceil(w * n), 4); if (ok && !window.CELULAR) txt("E", x + 78, y, "ouro"); if (window.CELULAR && this.botaoE !== nome) { this.botaoE = nome; const b = document.getElementById("bAB"); if (b) b.textContent = nome; }
+    hud.call(this); if (this.camp !== "humano" || this.mapa.fuga || this.mapa.nado) { if (window.CELULAR) Esp.botao(""); return; } const c = V.c, x = (window.CELULAR ? 6 : 8) + 31, y = 34, nome = T_(Esp.golpe.nome), L = nome.length * 6 + 2, w = 72 - L, n = lim((this.espC || 0) / 100, 0, 1), ok = n >= 1; txt(nome, x, y, ok && this.t & 16 ? "ouro" : "azul"); c.fillStyle = "#000"; c.fillRect(x + L, y, w + 2, 6); c.fillStyle = ok ? (this.t & 8 ? "#ffffff" : "#ffce34") : "#7a74ce"; c.fillRect(x + L + 1, y + 1, Math.ceil(w * n), 4); if (ok && !window.CELULAR) txt("E", x + 78, y, "ouro"); if (window.CELULAR) Esp.botao(nome, n);
   };
 }
 const mansoLevar = Manso.prototype.levar; Manso.prototype.levar = function (t, f, d) { return ESPECIAL.test(t) ? false : mansoLevar.call(this, t, f, d); }; // o golpe especial nunca machuca os mansos
