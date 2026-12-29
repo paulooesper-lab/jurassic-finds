@@ -63,7 +63,7 @@ class Humano extends Jogador {
     const d = k.dir - k.esq; this.coiote = this.chao ? 7 : Math.max(0, this.coiote - 1); if (ap.c) this.pre = 7; else if (this.pre > 0) this.pre--;
     if (this.semCipo > 0) this.semCipo--; if (this.semEsc > 0) this.semEsc--; if (this.semFino > 0) this.semFino--; this.fino = !(this.semFino > 0);
     const ag = this.chao && k.baixo; if (ag) { this.agachado = true; this.alt = 28; } else if (this.agachado && this.altura(42)) this.agachado = false;
-    let vm = (this.agachado ? .75 : 2.15 * this.p.vel); if (this.grudados) vm *= .6; if (J.lento) vm *= J.lento; const parado = this.chao && this.miraT > 0 && !d;
+    let vm = (this.agachado ? .75 : 2.15 * this.p.vel); if (this.grudados) vm *= .85; if (J.lento) vm *= J.lento; const parado = this.chao && this.miraT > 0 && !d;
     if (d) { this.vx = aprox(this.vx, d * vm, this.chao ? .22 : .15); this.dir = d; } else this.vx = aprox(this.vx, 0, this.chao ? .32 : .06); if (parado) this.vx = 0;
     if (this.pre && this.coiote) {
       this.pre = 0; const fino = this.agachado && this.chao && !this.plat && m.celula(m.g, this.x, this.y + 2) === FINO;
@@ -124,7 +124,7 @@ class RaptorJ extends Jogador {
     const d = k.dir - k.esq; this.coiote = this.chao ? 7 : Math.max(0, this.coiote - 1); if (ap.c) this.pre = 7; else if (this.pre > 0) this.pre--; if (this.semFino > 0) this.semFino--; this.fino = !(this.semFino > 0);
     if (k.a && k.b && this.rugT <= 0 && this.est === "livre") { this.rugT = 480; this.est = "ruge"; this.t = 0; Som.fx("raptor"); J.trem(5); J.rugido(this.x, this.y, 130); }
     const golpe = this.est === "morde" || this.est === "chute" || this.est === "ruge", ag = this.chao && k.baixo && !golpe; if (ag) { this.agachado = true; this.alt = 18; } else if (this.agachado && this.altura(34)) this.agachado = false;
-    this.corre = d && this.chao ? Math.min(60, (this.corre || 0) + 1) : this.chao ? 0 : this.corre; let vm = this.agachado ? 1.1 : this.corre > 22 ? 3.35 : 2.3; if (this.grudados) vm *= .75; if (golpe && this.chao) vm *= .25;
+    this.corre = d && this.chao ? Math.min(60, (this.corre || 0) + 1) : this.chao ? 0 : this.corre; let vm = this.agachado ? 1.1 : this.corre > 22 ? 3.35 : 2.3; if (this.grudados) vm *= .9; if (golpe && this.chao) vm *= .25;
     if (d) { this.vx = aprox(this.vx, d * vm, this.chao ? .24 : .16); if (!golpe) this.dir = d; } else this.vx = aprox(this.vx, 0, this.chao ? .26 : .05);
     if (this.pre && this.coiote && this.est !== "ruge") {
       this.pre = 0; if (this.agachado && this.chao && !this.plat && m.celula(m.g, this.x, this.y + 2) === FINO) { this.semFino = 12; this.fino = false; this.y += 3; this.chao = false; this.coiote = 0; }

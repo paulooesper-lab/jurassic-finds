@@ -68,21 +68,25 @@ class Bicho extends Corpo {
   ponto(n, q, c, v, o) { const p = this.pisca > 0 && this.pisca & 1 ? "#ffffff" : null; spr(n, q, this.x - c.x, this.y - c.y, v == null ? this.dir < 0 : v, p ? Object.assign({ tinta: p }, o || {}) : o); if (this.tonto > 40 && !this.dorme) spr("fx", 5, this.x - c.x + this.dir * (this.mw * .5), this.y - c.y - this.alt + 6 + Math.sin(this.t * .2) * 2, (this.t >> 3) & 1, { esc: .6 }); if (this.redeT > 0) spr("fx", 11, this.x - c.x, this.y - c.y + 5, false, { alfa: .9, esc: Math.max(1, this.mw / 16) }); }
 }
 
-class Compy extends Bicho {
-  constructor(x, y) { super(x, y, 6, 14, 1); this.vel = sorte(1.7, 2.3); this.raioR = 40; this.semZ = true; }
-  adormecer(n) { super.adormecer(Math.max(n, 1500)); } // pedido dele: são chatos, então depois do tiro dormem 25 segundos em vez de 7
+class Compy extends Bicho { // pequenos e curiosos: um de cada vez, com aviso antes do pulo, e depois do ataque ele vai embora por um bom tempo
+  constructor(x, y) { super(x, y, 6, 14, 1); this.vel = sorte(1.05, 1.4); this.raioR = 40; this.semZ = true; this.folga = 0; this.arma = 0; this.erros = 0; }
+  adormecer(n) { this.arma = 0; this.salto = false; super.adormecer(Math.max(n, 1500)); } // pedido dele: são chatos, então depois do tiro dormem 25 segundos em vez de 7
+  descansa(s) { this.folga = Math.round(s * 60 * ([1.25, 1, .7][J.dif] || 1)); this.arma = 0; this.salto = false; this.erros = 0; J.jog.compyT = J.t + 150; } // s = segundos sem atacar; o bando inteiro também espera 2 segundos e meio
+  ocupado() { const d = (J.jog.compyT || 0) - J.t; return (d > 0 && d <= 150) || J.ents.some(e => e !== this && e instanceof Compy && !e.fora && (e.preso || e.arma > 0 || (e.salto && !e.chao))); }
   passo() {
     const j = J.jog;
-    if (this.preso) { if (j.est === "morto" || this.soltar) { this.preso = false; this.soltar = false; this.tonto = 50; this.vy = -3; this.vx = -j.dir * 2; j.grudados = Math.max(0, j.grudados - 1); return; } this.x = j.x + this.px; this.y = j.y - this.py; this.t++; if (this.t % 26 === 0) { j.drenar(3); Som.fx("compy", .2); } return; }
+    if (this.preso) { this.gruda = (this.gruda || 0) + 1; if (j.est === "morto" || this.soltar || this.gruda > 110) { this.preso = false; this.soltar = false; this.gruda = 0; this.tonto = 50; this.vy = -3; this.vx = -j.dir * 2; j.grudados = Math.max(0, j.grudados - 1); this.descansa(9); return; } this.x = j.x + this.px; this.y = j.y - this.py; this.t++; if (this.gruda % 45 === 0) { j.drenar(2); Som.fx("compy", .2); } return; }
     if (this.base()) return; if (this.fuga > 0) { this.fuga--; this.vx = this.dir * 2.6; this.grav(); this.an += .3; return; }
-    this.comendo = Math.max(0, (this.comendo || 0) - 1); if (this.isca(260)) return; const dx = j.x - this.x; if (this.cansou > 0) this.cansou--; else if (Math.abs(this.x - this.ini) > 26 * T) this.cansou = 300; // longe de casa ele desiste
+    this.comendo = Math.max(0, (this.comendo || 0) - 1); if (this.isca(260)) { this.arma = 0; return; } const dx = j.x - this.x, L = Math.abs(dx); if (this.cansou > 0) this.cansou--; else if (Math.abs(this.x - this.ini) > 16 * T) this.cansou = 420; // longe de casa ele desiste
+    if (this.folga > 0) { this.folga--; if (L < 90 && this.ve(90, 70)) { const s = -Math.sign(dx) || 1; this.dir = s; this.vx = this.chao && (this.parede || this.beira(s)) ? 0 : s * 1.5; this.grav(); this.an += Math.abs(this.vx) * .09; } else this.ronda(.6); return; } // já atacou: abre distância e deixa a pessoa em paz
+    if (this.salto) { if (this.toca(4, 16) && !this.chao && j.inv <= 0 && j.est !== "morto" && !J.fimT && !j.grudados) { this.salto = false; this.preso = true; this.gruda = 0; this.px = -j.dir * sorte(1, 6); this.py = sorte(4, 18); j.grudados++; this.dir = j.dir; return; } if (this.chao && this.t > this.pulou + 3) { const e = this.erros + 1; this.descansa(e > 1 ? 9 : 2.5); this.erros = e > 1 ? 0 : e; return; } this.grav(); return; }
+    if (this.arma > 0) { this.vx = 0; if (!this.ve(110, 70)) this.arma = 0; else if (--this.arma === 0 && this.chao) { this.vy = -3.4; this.vx = this.dir * 2.4; this.salto = true; this.chao = false; this.pulou = this.t; } this.grav(); return; }
     if (!this.cansou && this.ve(150, 70)) {
-      if (this.t % 70 === 0) Som.fx("compy", .3); this.encara(dx); if (this.chao) { this.vx = this.dir * this.vel; if (this.beira(this.dir)) this.vx = 0; if (this.parede) this.vy = -4.6; if (Math.abs(dx) < 46 && this.t % 34 === 0) { this.vy = -3.6; this.vx = this.dir * 2.8; this.salto = true; } } this.grav(); this.an += Math.abs(this.vx) * .09;
-      if (this.toca(4, 16) && !this.chao && j.inv <= 0 && j.est !== "morto" && !J.fimT && j.grudados < 3) { this.preso = true; this.px = -j.dir * sorte(1, 6); this.py = sorte(4, 18); j.grudados++; this.dir = j.dir; }
-    } else this.ronda(.8);
+      const espera = this.ocupado(); this.encara(dx); if (this.chao) { this.vx = L < (espera ? 74 : 34) ? 0 : this.dir * this.vel; if (this.beira(this.dir)) this.vx = 0; if (this.parede && this.vx) this.vy = -4.6; if (!espera && L < 46 && Math.abs(j.y - this.y) < 40) { this.arma = 36; this.vx = 0; Som.fx("compy", .4); } } this.grav(); this.an += Math.abs(this.vx) * .09;
+    } else this.ronda(.6);
   }
   levar(t, f, d) { if (t === "mordida" && J.camp === "raptor") { this.morto = true; J.jog.curar(14); J.jog.est = "livre"; Som.fx("comer"); J.fx(14, this.x, this.y - 4); J.pontos++; if (this.preso) J.jog.grudados--; return true; } if (this.preso) return false; return super.levar(t, f, d); }
-  desenhar(c) { let q; if (this.preso) q = 11; else if (this.dorme > 0) q = 9; else if (this.tonto > 0) q = 8; else if (this.comendo) q = 7; else if (!this.chao) q = 5; else if (Math.abs(this.vx) > .2) q = Math.floor(this.an * 2) & 3; else q = this.t % 160 < 30 ? 10 : 4; this.ponto(this.pele || "compy", q, c); }
+  desenhar(c) { let q; if (this.preso) q = 11; else if (this.dorme > 0) q = 9; else if (this.tonto > 0) q = 8; else if (this.comendo) q = 7; else if (!this.chao) q = 5; else if (this.arma > 0) q = this.arma % 12 < 6 ? 10 : 4; else if (Math.abs(this.vx) > .2) q = Math.floor(this.an * 2) & 3; else q = this.t % 160 < 30 ? 10 : 4; this.ponto(this.pele || "compy", q, c); }
 }
 
 class RaptorN extends Bicho {
