@@ -7,13 +7,14 @@ const Meio = { // o meio da fase: guardado a cada posto, a cada vida perdida e n
   }
 };
 {
-  const mapa = Jogo.mapa, por = Jogo.porSenha, jogar = Jogo.jogar, passo = Jogo.passo; let u = "";
+  const mapa = Jogo.mapa, por = Jogo.porSenha, jogar = Jogo.jogar, passo = Jogo.passo, renascer = Jogo.renascer; let u = "";
   Jogo.mapa = function () { J.retoma = null; guarda.pôr("meio", null); return mapa.call(this); };
   Jogo.porSenha = function (s) { const m = guarda.ler("meio"), r = por.call(this, s); if (r && m && m.senha === s && (m.parte || m.ponto)) { J.retoma = m; guarda.pôr("meio", m); } return r; };
   Jogo.jogar = function (ponto) {
     const m = this.tela === "mapa" ? J.retoma : null; J.retoma = null; if (!m) return jogar.call(this, ponto);
     J.parte = m.parte; J.vidas = Math.max(1, m.vidas); J.muniG = m.muni; J.emblemas = m.emb || 0; J.espC = m.esp; J.ovo = m.ovo; if (m.ponto) { J.ponto = m.ponto; [J.dormiram, J.nocautes, J.pontos, J.tempo] = (m.soma || []).concat(0, 0, 0, 0).map(v => v || 0); } jogar.call(this, m.ponto); if (!m.ponto) J.ovo = m.ovo; J.aviso(P("VOCÊ VOLTOU DE ONDE PAROU!", "BACK TO WHERE YOU LEFT OFF!"));
   };
+  Jogo.renascer = function () { if (J.vidas < 0) { J.retoma = null; guarda.pôr("meio", null); } return renascer.call(this); }; // acabaram as vidas: a fase recomeça do início
   Jogo.passo = function () { passo.call(this); if (this.tela !== "jogo" || J.mortoT || J.fimT) return; const a = `${J.id} ${J.ponto} ${J.vidas}`; if (a !== u) { u = a; Meio.salva(); } };
   window.aoSair = () => Meio.salva(); addEventListener("pagehide", () => Meio.salva()); document.addEventListener("visibilitychange", () => { if (document.hidden) Meio.salva(); });
 }
