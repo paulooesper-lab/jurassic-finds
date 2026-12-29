@@ -1,6 +1,6 @@
 # Jurassic Finds
 
-Jogo de plataforma em estilo 16-bit, que roda no navegador sem instalar nada. **Versão de teste (v10).**
+Jogo de plataforma em estilo 16-bit, que roda no navegador sem instalar nada. **Versão de teste (v11).**
 
 - **Jogar no PC:** https://paulooesper-lab.github.io/jurassic-finds/
 - **Jogar no celular:** https://paulooesper-lab.github.io/jurassic-finds/celular.html
