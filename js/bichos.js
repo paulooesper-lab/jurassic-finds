@@ -70,6 +70,7 @@ class Bicho extends Corpo {
 
 class Compy extends Bicho {
   constructor(x, y) { super(x, y, 6, 14, 1); this.vel = sorte(1.7, 2.3); this.raioR = 40; this.semZ = true; }
+  adormecer(n) { super.adormecer(Math.max(n, 1500)); } // pedido dele: são chatos, então depois do tiro dormem 25 segundos em vez de 7
   passo() {
     const j = J.jog;
     if (this.preso) { if (j.est === "morto" || this.soltar) { this.preso = false; this.soltar = false; this.tonto = 50; this.vy = -3; this.vx = -j.dir * 2; j.grudados = Math.max(0, j.grudados - 1); return; } this.x = j.x + this.px; this.y = j.y - this.py; this.t++; if (this.t % 26 === 0) { j.drenar(3); Som.fx("compy", .2); } return; }
