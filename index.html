@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07090f">
 <link rel="icon" href="img/icone.png">
-<link rel="stylesheet" href="css/estilo.css?v=15">
+<link rel="stylesheet" href="css/estilo.css?v=17">
 </head>
 <body class="pc">
 <main id="tela"><canvas id="jogo" width="400" height="224" aria-label="Jurassic Finds"></canvas></main>
@@ -28,35 +28,35 @@
   <button id="cheia" type="button">Tela cheia (F)</button>
 </footer>
 <script>addEventListener("error", e => { if (e.target && e.target.tagName === "SCRIPT") { let n = 0; try { n = +sessionStorage.jf_rec || 0; if (n < 5) { sessionStorage.jf_rec = n + 1; setTimeout(() => location.reload(), 400 + n * 600); } } catch (q) {} } }, true); addEventListener("load", () => { try { if (typeof Trilha !== "undefined" && typeof Jogo !== "undefined") sessionStorage.removeItem("jf_rec"); } catch (q) {} });</script>
-<script>window.VERSAO = 15;</script>
-<script src="js/arte_dados.js?v=15"></script>
-<script src="js/dados.js?v=15"></script>
-<script src="js/mapa.js?v=15"></script>
-<script src="js/sons_dados.js?v=15"></script>
-<script src="js/falas_dados.js?v=15"></script>
-<script src="js/instrumentos.js?v=15"></script><script src="js/musicas.js?v=15"></script><script src="js/audio.js?v=15"></script>
-<script src="js/motor.js?v=15"></script>
-<script src="js/jogador.js?v=15"></script>
-<script src="js/bichos.js?v=15"></script>
-<script src="js/chefes.js?v=15"></script>
-<script src="js/novos.js?v=15"></script><script src="js/mar.js?v=15"></script><script src="js/laboratorio.js?v=15"></script><script src="js/feras.js?v=15"></script><script src="js/fases.js?v=15"></script><script src="js/aventura.js?v=15"></script>
-<script src="js/fases2.js?v=15"></script>
-<script src="js/fases3.js?v=15"></script><script src="js/fauna.js?v=15"></script>
-<script src="js/jogo.js?v=15"></script>
-<script src="js/finds.js?v=15"></script>
-<script src="js/turma.js?v=15"></script>
-<script src="js/galeria.js?v=15"></script>
-<script src="js/elenco.js?v=15"></script><script src="js/convencao.js?v=15"></script><script src="js/praia.js?v=15"></script><script src="js/jardim.js?v=15"></script>
-<script src="js/baia.js?v=15"></script>
-<script src="js/galpao.js?v=15"></script>
-<script src="js/museu.js?v=15"></script>
-<script src="js/pedra.js?v=15"></script>
-<script src="js/aero.js?v=15"></script>
-<script src="js/feira.js?v=15"></script>
-<script src="js/longas.js?v=15"></script>
-<script src="js/camadas.js?v=15"></script>
-<script src="js/telas.js?v=15"></script>
-<script src="js/nacional.js?v=15"></script><script src="js/fichas.js?v=15"></script><script src="js/acervo.js?v=15"></script><script src="js/segura.js?v=15"></script>
+<script>window.VERSAO = 17;</script>
+<script src="js/arte_dados.js?v=17"></script>
+<script src="js/dados.js?v=17"></script>
+<script src="js/mapa.js?v=17"></script>
+<script src="js/sons_dados.js?v=17"></script>
+<script src="js/falas_dados.js?v=17"></script>
+<script src="js/instrumentos.js?v=17"></script><script src="js/musicas.js?v=17"></script><script src="js/audio.js?v=17"></script>
+<script src="js/motor.js?v=17"></script>
+<script src="js/jogador.js?v=17"></script>
+<script src="js/bichos.js?v=17"></script>
+<script src="js/chefes.js?v=17"></script>
+<script src="js/novos.js?v=17"></script><script src="js/mar.js?v=17"></script><script src="js/laboratorio.js?v=17"></script><script src="js/feras.js?v=17"></script><script src="js/fases.js?v=17"></script><script src="js/aventura.js?v=17"></script>
+<script src="js/fases2.js?v=17"></script>
+<script src="js/fases3.js?v=17"></script><script src="js/fauna.js?v=17"></script>
+<script src="js/jogo.js?v=17"></script>
+<script src="js/finds.js?v=17"></script>
+<script src="js/turma.js?v=17"></script>
+<script src="js/galeria.js?v=17"></script>
+<script src="js/elenco.js?v=17"></script><script src="js/convencao.js?v=17"></script><script src="js/praia.js?v=17"></script><script src="js/jardim.js?v=17"></script>
+<script src="js/baia.js?v=17"></script>
+<script src="js/galpao.js?v=17"></script>
+<script src="js/museu.js?v=17"></script>
+<script src="js/pedra.js?v=17"></script>
+<script src="js/aero.js?v=17"></script>
+<script src="js/feira.js?v=17"></script>
+<script src="js/longas.js?v=17"></script>
+<script src="js/camadas.js?v=17"></script>
+<script src="js/telas.js?v=17"></script>
+<script src="js/nacional.js?v=17"></script><script src="js/fichas.js?v=17"></script><script src="js/acervo.js?v=17"></script><script src="js/segura.js?v=17"></script>
 <script>
 (() => {
   const cheia = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); };
